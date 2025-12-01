@@ -50,3 +50,19 @@ def step_impl(context):
         #
         # ADD YOUR CODE HERE TO CREATE PRODUCTS VIA THE REST API
         #
+
+        # create payload to include
+        # product's name, description, price, availability, category.
+        payload = {
+            "name": row['name'],
+            "description": row['description'],
+            "available": row['available'] in ['True', 'true', '1'],
+            "category": row['category'],
+            "price": row['price']
+        }
+        # send a POST request to the REST endpoint.
+        # EQ: response = requests.post(f"{context.base_url}/products", json=payload)
+        context.resp = requests.post(rest_endpoint, json=payload)
+        # assert that the HTTP status code of the response is equal to 201.
+        # NOT: assert response.status_code == 201
+        assert context.resp.status_code == HTTP_201_CREATED
